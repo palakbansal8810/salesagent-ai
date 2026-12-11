@@ -5,23 +5,19 @@ Newest first.
 ##
 
 Problems found in test 1 (Hindi chat, 9 Dec):
-1. Variables were empty, so the agent spoke "{customer_name}" aloud. Fixed by filling the variable panel (see prompts/test_variables.md).
-2. "mere bhai ke" (ownership in brother's name) was treated as joint. Added a one-question clarification. Decision: if the customer is not an owner, they are not eligible. The brief does not cover this, so this is my call.
-3. Hindi was bookish ("संयुक्त मालिकाना", "दस्तावेज़"). Added a Hindi word-choice list to STYLE.
-4. "merko loan nhi chahiye" ended the call at once. Added one soft confirmation before the Not-interested closing.
+1. the voice we used is of female, but the agent used he/him pronouns for itself in hindi conversation
+2. Hindi version was sounding robotic
 
-Problems found when I reviewed the prompt saved in Bolna:
-5. The language_to_speak variable and the Hindi gender-grammar line had been lost in the Bolna canvas. Restored both.
-6. Quoted examples showed up inside curly braces and some quotes as backslashes, which risks being read as variables. Re-pasted with plain quotes.
-7. Bolna keeps a separate prompt per language tab, so the repo now has system_prompt_hindi.md and system_prompt_english.md.
+Problems found in Test 2 (Hindi Call & Initial English Call, 10 Dec):
 
-## v1
+1. When the customer interrupted Question 5 (Occupation & Income Mode) to ask about interest rates, the agent copied a static prompt example and jumped straight to next ques
 
-First version, pasted into Bolna on 9 Dec. Drafted with AI help, then reviewed.
-- Shortened from about 7,000 tokens to about half after Bolna refused to autosave the first draft.
-- Covers identification and callback, pitch, the 7 checks in order, out-of-order answers, disqualification, loan-transfer switch, 75 lakh cap, handoff gate, speech-to-text errors, common customer questions.
-- Decisions where the brief is silent:
-  - A confirmed tenure outside 3 to 15 years ends the call.
-  - Mostly-bank income is eligible, mostly-cash is not.
-  - Retired, homemaker or pension-only customers are not eligible.
-  - Unknown market value is recorded as "not known" and the call continues.
+2. In the initial English test call, the agent pitched the Loan Against Property offer without mentioning the up to ₹75 Lakh limit upfront.
+
+3. Bookish Hindi & awkward closing tails
+
+Problems found in Test 2 (Hindi Call & Initial English Call, 11 Dec):
+
+1. In one Hindi test, the agent jumped straight back to asking about original documents without briefly acknowledging the customer's interest-rate question first.
+
+2. Gender pronoun mismatch in Hindi
